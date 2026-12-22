@@ -1,0 +1,422 @@
+{
+  "software": "EdelweissFE",
+  "reference": {
+    "file": "benchmark/1.1.0/full-configurations.json",
+    "label": "linear-elastic plate with hole",
+    "configurations": [
+      "all--1",
+      "all--2",
+      "all--3",
+      "all--4",
+      "all--5",
+      "all--6",
+      "all--7",
+      "all--8",
+      "all--9",
+      "all--10",
+      "all--11",
+      "all--12",
+      "all--13",
+      "all--14",
+      "all--15",
+      "all--16",
+      "all--17",
+      "all--18",
+      "all--19",
+      "all--20",
+      "all--21",
+      "all--22",
+      "all--23",
+      "all--24"
+    ]
+  },
+  "benchmark_parameters": {
+    "radius": {
+      "unit": "unit:M",
+      "quantityKind": null
+    },
+    "length": {
+      "unit": "unit:M",
+      "quantityKind": null
+    },
+    "load": {
+      "unit": "unit:PA",
+      "quantityKind": null
+    },
+    "element_size": {
+      "unit": "unit:M",
+      "quantityKind": null
+    },
+    "isoparametric_element_degree": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": null
+    },
+    "cell_type": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": null
+    },
+    "youngs_modulus": {
+      "unit": "unit:PA",
+      "quantityKind": null
+    },
+    "poissons_ratio": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": null
+    }
+  },
+  "inputs": [
+    {
+      "input": "cell_type",
+      "section": "case_parameters.json",
+      "key": "cell_type",
+      "expression": "{cell_type}",
+      "benchmark_parameters": [
+        "cell_type"
+      ],
+      "template_value": "quadrilateral",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 3,
+        "column": 18,
+        "token_spans": []
+      },
+      "confidence": 0.95,
+      "explanation": "Cell type maps directly to the benchmark cell_type parameter."
+    },
+    {
+      "input": "element_size[m]",
+      "section": "case_parameters.json",
+      "key": "element_size[m]",
+      "expression": "{element_size}",
+      "benchmark_parameters": [
+        "element_size"
+      ],
+      "template_value": "0.003125",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 4,
+        "column": 24,
+        "token_spans": [
+          [
+            24,
+            32
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Element size in metres maps directly to element_size."
+    },
+    {
+      "input": "isoparametric_element_degree",
+      "section": "case_parameters.json",
+      "key": "isoparametric_element_degree",
+      "expression": "{isoparametric_element_degree}",
+      "benchmark_parameters": [
+        "isoparametric_element_degree"
+      ],
+      "template_value": "1",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 5,
+        "column": 37,
+        "token_spans": [
+          [
+            37,
+            38
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Element degree maps directly to the benchmark parameter of the same name."
+    },
+    {
+      "input": "length[m]",
+      "section": "case_parameters.json",
+      "key": "length[m]",
+      "expression": "{length}",
+      "benchmark_parameters": [
+        "length"
+      ],
+      "template_value": "1.0",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 6,
+        "column": 18,
+        "token_spans": [
+          [
+            18,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Plate side length in metres maps directly to length."
+    },
+    {
+      "input": "load[Pa]",
+      "section": "case_parameters.json",
+      "key": "load[Pa]",
+      "expression": "{load}",
+      "benchmark_parameters": [
+        "load"
+      ],
+      "template_value": "100000000.0",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 7,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            28
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Load in Pa maps directly to load."
+    },
+    {
+      "input": "poissons_ratio",
+      "section": "case_parameters.json",
+      "key": "poissons_ratio",
+      "expression": "{poissons_ratio}",
+      "benchmark_parameters": [
+        "poissons_ratio"
+      ],
+      "template_value": "0.3",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 8,
+        "column": 23,
+        "token_spans": [
+          [
+            23,
+            26
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Poisson's ratio maps directly to the benchmark parameter."
+    },
+    {
+      "input": "radius[m]",
+      "section": "case_parameters.json",
+      "key": "radius[m]",
+      "expression": "{radius}",
+      "benchmark_parameters": [
+        "radius"
+      ],
+      "template_value": "0.33",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 9,
+        "column": 18,
+        "token_spans": [
+          [
+            18,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Hole radius in metres maps directly to radius."
+    },
+    {
+      "input": "youngs_modulus[Pa]",
+      "section": "case_parameters.json",
+      "key": "youngs_modulus[Pa]",
+      "expression": "{youngs_modulus}",
+      "benchmark_parameters": [
+        "youngs_modulus"
+      ],
+      "template_value": "210000000000.0",
+      "location": {
+        "file": "case_parameters.json",
+        "line": 10,
+        "column": 27,
+        "token_spans": [
+          [
+            27,
+            41
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Young's modulus in Pa maps directly to youngs_modulus."
+    }
+  ],
+  "unused_benchmark_parameters": [],
+  "checks": {
+    "expression_problems": [],
+    "template_matches": {
+      "cell_type": [
+        "all--1",
+        "all--2",
+        "all--3",
+        "all--4",
+        "all--5",
+        "all--6",
+        "all--7",
+        "all--8",
+        "all--9",
+        "all--10",
+        "all--11",
+        "all--12"
+      ],
+      "element_size[m]": [
+        "all--1",
+        "all--2",
+        "all--13",
+        "all--14"
+      ],
+      "isoparametric_element_degree": [
+        "all--1",
+        "all--3",
+        "all--5",
+        "all--7",
+        "all--9",
+        "all--11",
+        "all--13",
+        "all--15",
+        "all--17",
+        "all--19",
+        "all--21",
+        "all--23"
+      ],
+      "length[m]": [
+        "all--1",
+        "all--2",
+        "all--3",
+        "all--4",
+        "all--5",
+        "all--6",
+        "all--7",
+        "all--8",
+        "all--9",
+        "all--10",
+        "all--11",
+        "all--12",
+        "all--13",
+        "all--14",
+        "all--15",
+        "all--16",
+        "all--17",
+        "all--18",
+        "all--19",
+        "all--20",
+        "all--21",
+        "all--22",
+        "all--23",
+        "all--24"
+      ],
+      "load[Pa]": [
+        "all--1",
+        "all--2",
+        "all--3",
+        "all--4",
+        "all--5",
+        "all--6",
+        "all--7",
+        "all--8",
+        "all--9",
+        "all--10",
+        "all--11",
+        "all--12",
+        "all--13",
+        "all--14",
+        "all--15",
+        "all--16",
+        "all--17",
+        "all--18",
+        "all--19",
+        "all--20",
+        "all--21",
+        "all--22",
+        "all--23",
+        "all--24"
+      ],
+      "poissons_ratio": [
+        "all--1",
+        "all--2",
+        "all--3",
+        "all--4",
+        "all--5",
+        "all--6",
+        "all--7",
+        "all--8",
+        "all--9",
+        "all--10",
+        "all--11",
+        "all--12",
+        "all--13",
+        "all--14",
+        "all--15",
+        "all--16",
+        "all--17",
+        "all--18",
+        "all--19",
+        "all--20",
+        "all--21",
+        "all--22",
+        "all--23",
+        "all--24"
+      ],
+      "radius[m]": [
+        "all--1",
+        "all--2",
+        "all--3",
+        "all--4",
+        "all--5",
+        "all--6",
+        "all--7",
+        "all--8",
+        "all--9",
+        "all--10",
+        "all--11",
+        "all--12",
+        "all--13",
+        "all--14",
+        "all--15",
+        "all--16",
+        "all--17",
+        "all--18",
+        "all--19",
+        "all--20",
+        "all--21",
+        "all--22",
+        "all--23",
+        "all--24"
+      ],
+      "youngs_modulus[Pa]": [
+        "all--1",
+        "all--2",
+        "all--3",
+        "all--4",
+        "all--5",
+        "all--6",
+        "all--7",
+        "all--8",
+        "all--9",
+        "all--10",
+        "all--11",
+        "all--12",
+        "all--13",
+        "all--14",
+        "all--15",
+        "all--16",
+        "all--17",
+        "all--18",
+        "all--19",
+        "all--20",
+        "all--21",
+        "all--22",
+        "all--23",
+        "all--24"
+      ]
+    },
+    "summary": [
+      "Mapping: 8/8 EdelweissFE input(s) set from the benchmark parameters.",
+      "  ✓ all expressions evaluate for the 24 configuration(s)"
+    ]
+  }
+}

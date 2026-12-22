@@ -1,0 +1,304 @@
+{
+  "@context": {
+    "local": "https://github.com/Simulation-Benchmarks/rotating-cylinders/",
+    "@vocab": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "mathmod": "https://mardi4nfdi.github.io/MathModDB/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "wd": "http://www.wikidata.org/entity/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "sio": "http://semanticscience.org/resource/",
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "Field": {
+      "@id": "cr:Field"
+    },
+    "file object": {
+      "@id": "cr:FileObject"
+    },
+    "method": {
+      "@id": "m4i:Method"
+    },
+    "numerical variable": {
+      "@id": "m4i:NumericalVariable"
+    },
+    "numerical parameter": {
+      "@id": "m4i:NumericalParameter"
+    },
+    "text parameter": {
+      "@id": "m4i:TextParameter"
+    },
+    "processing step": {
+      "@id": "m4i:ProcessingStep"
+    },
+    "tool": {
+      "@id": "m4i:Tool"
+    },
+    "has numerical value": {
+      "@id": "m4i:hasNumericalValue"
+    },
+    "has string value": {
+      "@id": "m4i:hasStringValue"
+    },
+    "has unit": {
+      "@id": "m4i:hasUnit"
+    },
+    "has quantity kind": {
+      "@id": "m4i:hasKindOfQuantity"
+    },
+    "has part": {
+      "@id": "obo:BFO_0000051"
+    },
+    "has input": {
+      "@id": "obo:RO_0002233"
+    },
+    "has output": {
+      "@id": "obo:RO_0002234"
+    },
+    "has employed tool": {
+      "@id": "m4i:hasEmployedTool"
+    },
+    "has configuration": {
+      "@id": "m4i:usesConfiguration"
+    },
+    "has parameter set": {
+      "@id": "m4i:hasParameterSet"
+    },
+    "evaluates": {
+      "@id": "m4i:evaluates"
+    },
+    "investigates": {
+      "@id": "m4i:investigates"
+    },
+    "uses": {
+      "@id": "wd:P2283"
+    },
+    "describedAsDocumentedBy": {
+      "@id": "mathmod:P104"
+    },
+    "extract": {
+      "@id": "cr:extract"
+    },
+    "jsonPath": {
+      "@id": "cr:jsonPath"
+    },
+    "source": {
+      "@id": "cr:source"
+    },
+    "represents": {
+      "@id": "sio:SIO_000210"
+    },
+    "identifier": {
+      "@id": "m4i:identifier"
+    },
+    "dataType": {
+      "@id": "m4i:dataType"
+    },
+    "name": {
+      "@id": "schema:name"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished"
+    },
+    "license": {
+      "@id": "schema:license"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart"
+    },
+    "about": {
+      "@id": "schema:about"
+    },
+    "conformsTo": {
+      "@id": "dcterms:conformsTo"
+    },
+    "author": {
+      "@id": "schema:author"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "codeRepository": {
+      "@id": "schema:codeRepository"
+    },
+    "softwareRequirements": {
+      "@id": "schema:softwareRequirements"
+    },
+    "platformMetadata": {
+      "@id": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml#platformMetadata",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "schema:Dataset",
+      "name": "linear-elastic plate with hole -- EdelweissFE",
+      "schema:isPartOf": {
+        "@id": "benchmark/1.1.0/full-configurations.json"
+      },
+      "platformMetadata": {
+        "schemaVersion": "0.1.0",
+        "schema": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml",
+        "isBasedOn": {
+          "benchmark": "linear_elastic_plate_with_hole_benchmark.jsonld",
+          "sourceHash": "sha256:41100e9975b571999bb8d884a6cd4946e66911718772da279262ddee1ce073e4"
+        },
+        "scope": "implementation",
+        "implementations": {
+          "edelweissFE": {
+            "software_name": "EdelweissFE",
+            "software_version": "26.03",
+            "software_url": "https://zenodo.org/records/20496210",
+            "software_repository": "https://github.com/EdelweissFE/EdelweissFE",
+            "language": "Python (workflow and scripts); EdelweissFE is Python with C++ Marmot elements",
+            "container": "https://github.com/Edelweiss-Numerics/EdelweissFE-Apptainer/releases/download/v26.03/edelweissfe-debian-13.sif",
+            "environment": "Apptainer image of EdelweissFE v26.03 (Debian 13) for the simulation; conda environments for the Snakemake workflow and the pre- and post-processing (Python 3.12)",
+            "workflow": "Snakemake · edelweissFE/Snakefile",
+            "discretization": "Finite element method (displacement formulation, isoparametric elements)",
+            "element_family": "CPS4 (4-node bilinear, full 2x2 integration) for degree 1; CPS8R (8-node serendipity, reduced 2x2 integration) for degree 2",
+            "cell_type": "quadrilaterals",
+            "configurations_run": "Only quadrilateral cells: degrees 1 and 2 at all six element sizes (12 configurations, all--1 to all--12); triangle configurations are skipped",
+            "solver": "EdelweissFE default static step solver (Newton-type, one load step); the problem is linear",
+            "nonlinear_solver": "Newton-type iteration of EdelweissFE; converges in one iteration for the linear problem",
+            "linear_solver": "‹Linear solver›",
+            "stopping_rule": "‹Stopping rule›",
+            "settings": [
+              {
+                "aspect": "Neumann traction",
+                "value": "Kirsch traction evaluated at each face centre and applied as a face-wise constant surface traction"
+              },
+              {
+                "aspect": "Degree-2 integration",
+                "value": "CPS8R with reduced 2x2 Gauss points"
+              },
+              {
+                "aspect": "Plane state",
+                "value": "Plane stress"
+              },
+              {
+                "aspect": "Reaction force",
+                "value": "Sum of nodal right-hand-side entries on the left boundary dofs"
+              },
+              {
+                "aspect": "L2 error",
+                "value": "Approximated from nodal errors weighted by cell areas"
+              },
+              {
+                "aspect": "Max von Mises stress",
+                "value": "Maximum over element-wise maxima at the Gauss points"
+              }
+            ],
+            "implementation_type": "developer add-on",
+            "dependencies": [
+              "EdelweissFE",
+              "Marmot",
+              "Apptainer",
+              "Snakemake",
+              "gmsh",
+              "meshio",
+              "numpy",
+              "pint",
+              "pyvista",
+              "sympy",
+              "semantic-benchmark"
+            ],
+            "input_mapping": "linear_elastic_plate_with_hole_mapping.json",
+            "authors": [
+              {
+                "name": "Paul Hofer",
+                "orcid": "https://orcid.org/0009-0001-6589-7993"
+              }
+            ],
+            "license": "MIT",
+            "_sources": {
+              "software_name": "config",
+              "software_version": "config",
+              "software_url": "config",
+              "software_repository": "human",
+              "language": "llm",
+              "container": "config",
+              "environment": "llm",
+              "workflow": "description",
+              "discretization": "llm",
+              "element_family": "llm",
+              "cell_type": "llm",
+              "configurations_run": "llm",
+              "solver": "llm",
+              "nonlinear_solver": "llm",
+              "linear_solver": "llm",
+              "stopping_rule": "llm",
+              "settings": "llm",
+              "implementation_type": "human",
+              "dependencies": "dataset",
+              "input_mapping": "description",
+              "authors": "config",
+              "license": "description"
+            },
+            "_ai": {
+              "software_repository": {
+                "confidence": 0.9,
+                "explanation": "Repository linked in the README."
+              },
+              "language": {
+                "confidence": 0.7,
+                "explanation": "Benchmark scripts are Python; the elements come from the Marmot library."
+              },
+              "environment": {
+                "confidence": 0.9,
+                "explanation": "Snakefile container and the environment files."
+              },
+              "discretization": {
+                "confidence": 0.9,
+                "explanation": "Plane stress FE with CPS4 and CPS8R elements."
+              },
+              "element_family": {
+                "confidence": 0.95,
+                "explanation": "convert_mesh.py and README."
+              },
+              "cell_type": {
+                "confidence": 0.95,
+                "explanation": "EdelweissFE has no triangular plane element; the quadrilateral mesh comes from gmsh."
+              },
+              "configurations_run": {
+                "confidence": 0.95,
+                "explanation": "run_benchmark.py skips non-quadrilateral configurations."
+              },
+              "solver": {
+                "confidence": 0.35,
+                "explanation": "The input template is not shown, so the solver details are assumed."
+              },
+              "nonlinear_solver": {
+                "confidence": 0.3,
+                "explanation": "Assumed from the EdelweissFE defaults; the template is not shown."
+              },
+              "settings": {
+                "confidence": 0.85,
+                "explanation": "README and scripts."
+              },
+              "implementation_type": {
+                "confidence": 0.5,
+                "explanation": "The benchmark is a separate repository implementation, likely by the EdelweissFE developers (Edelweiss Numerics)."
+              },
+              "dependencies": {
+                "confidence": 0.75,
+                "explanation": "Environment files, Snakefile and scripts."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
