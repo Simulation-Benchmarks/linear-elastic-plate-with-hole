@@ -827,7 +827,8 @@
         "scope": "benchmark",
         "implementationFiles": {
           "fenics": "fenics/linear_elastic_plate_with_hole_fenics_metadata.jsonld",
-          "kratos": "kratos/linear_elastic_plate_with_hole_kratos_metadata.jsonld"
+          "kratos": "kratos/linear_elastic_plate_with_hole_kratos_metadata.jsonld",
+          "extendablefem": "extendablefem/linear_elastic_plate_with_hole_extendablefem_metadata.jsonld"
         }
       }
     },
