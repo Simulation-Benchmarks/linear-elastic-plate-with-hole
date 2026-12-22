@@ -13,3 +13,4 @@ crate-description: "Provenance run of the benchmark for linear-elastic plate wit
 metadata-files:
   - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_metadata.jsonld
   - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_geometry.svg
+  - ../../kratos/linear_elastic_plate_with_hole_kratos_metadata.jsonld
