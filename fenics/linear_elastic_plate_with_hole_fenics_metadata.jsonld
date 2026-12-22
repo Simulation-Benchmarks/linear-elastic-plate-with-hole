@@ -1,0 +1,310 @@
+{
+  "@context": {
+    "local": "https://github.com/Simulation-Benchmarks/rotating-cylinders/",
+    "@vocab": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "mathmod": "https://mardi4nfdi.github.io/MathModDB/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "wd": "http://www.wikidata.org/entity/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "sio": "http://semanticscience.org/resource/",
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "Field": {
+      "@id": "cr:Field"
+    },
+    "file object": {
+      "@id": "cr:FileObject"
+    },
+    "method": {
+      "@id": "m4i:Method"
+    },
+    "numerical variable": {
+      "@id": "m4i:NumericalVariable"
+    },
+    "numerical parameter": {
+      "@id": "m4i:NumericalParameter"
+    },
+    "text parameter": {
+      "@id": "m4i:TextParameter"
+    },
+    "processing step": {
+      "@id": "m4i:ProcessingStep"
+    },
+    "tool": {
+      "@id": "m4i:Tool"
+    },
+    "has numerical value": {
+      "@id": "m4i:hasNumericalValue"
+    },
+    "has string value": {
+      "@id": "m4i:hasStringValue"
+    },
+    "has unit": {
+      "@id": "m4i:hasUnit"
+    },
+    "has quantity kind": {
+      "@id": "m4i:hasKindOfQuantity"
+    },
+    "has part": {
+      "@id": "obo:BFO_0000051"
+    },
+    "has input": {
+      "@id": "obo:RO_0002233"
+    },
+    "has output": {
+      "@id": "obo:RO_0002234"
+    },
+    "has employed tool": {
+      "@id": "m4i:hasEmployedTool"
+    },
+    "has configuration": {
+      "@id": "m4i:usesConfiguration"
+    },
+    "has parameter set": {
+      "@id": "m4i:hasParameterSet"
+    },
+    "evaluates": {
+      "@id": "m4i:evaluates"
+    },
+    "investigates": {
+      "@id": "m4i:investigates"
+    },
+    "uses": {
+      "@id": "wd:P2283"
+    },
+    "describedAsDocumentedBy": {
+      "@id": "mathmod:P104"
+    },
+    "extract": {
+      "@id": "cr:extract"
+    },
+    "jsonPath": {
+      "@id": "cr:jsonPath"
+    },
+    "source": {
+      "@id": "cr:source"
+    },
+    "represents": {
+      "@id": "sio:SIO_000210"
+    },
+    "identifier": {
+      "@id": "m4i:identifier"
+    },
+    "dataType": {
+      "@id": "m4i:dataType"
+    },
+    "name": {
+      "@id": "schema:name"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished"
+    },
+    "license": {
+      "@id": "schema:license"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart"
+    },
+    "about": {
+      "@id": "schema:about"
+    },
+    "conformsTo": {
+      "@id": "dcterms:conformsTo"
+    },
+    "author": {
+      "@id": "schema:author"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "codeRepository": {
+      "@id": "schema:codeRepository"
+    },
+    "softwareRequirements": {
+      "@id": "schema:softwareRequirements"
+    },
+    "platformMetadata": {
+      "@id": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml#platformMetadata",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "schema:Dataset",
+      "name": "linear-elastic plate with hole -- FEniCS",
+      "schema:isPartOf": {
+        "@id": "benchmark/1.1.0/full-configurations.json"
+      },
+      "platformMetadata": {
+        "schemaVersion": "0.1.0",
+        "schema": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml",
+        "isBasedOn": {
+          "benchmark": "linear_elastic_plate_with_hole_benchmark.jsonld",
+          "sourceHash": "sha256:41100e9975b571999bb8d884a6cd4946e66911718772da279262ddee1ce073e4"
+        },
+        "scope": "implementation",
+        "implementations": {
+          "fenics": {
+            "software_name": "FEniCS",
+            "software_version": "0.9.0",
+            "software_url": "https://zbmath.org/software/4314",
+            "software_repository": "https://github.com/FEniCS/dolfinx",
+            "language": "Python",
+            "container": "none (conda environment)",
+            "environment": "Conda environment (conda-forge) with Python 3.12, fenics-dolfinx 0.9.0, mpich, petsc4py, pint, python-gmsh and sympy, run via Snakemake.",
+            "workflow": "Snakemake · fenics/Snakefile",
+            "discretization": "Finite element method (displacement-based, Galerkin)",
+            "element_family": "Vector-valued continuous Lagrange (CG) elements of degree 1 or 2",
+            "cell_type": "Triangles (the run script skips quadrilaterals); gmsh meshes",
+            "configurations_run": "Only triangle configurations (all--13 to all--24); quadrilateral ones are skipped.",
+            "solver": "Linear problem, direct LU solver (MUMPS)",
+            "nonlinear_solver": "None (linear problem)",
+            "linear_solver": "PETSc preonly with LU factorisation via MUMPS",
+            "stopping_rule": "Direct solve; no iterative stopping criterion",
+            "settings": [
+              {
+                "aspect": "Material model",
+                "value": "Plane stress linear elasticity (E = 210 GPa, nu = 0.3)"
+              },
+              {
+                "aspect": "Mesh generation",
+                "value": "gmsh, read with read_from_msh"
+              },
+              {
+                "aspect": "Neumann data",
+                "value": "Analytical Kirsch tractions interpolated into the CG space"
+              },
+              {
+                "aspect": "Max von Mises stress",
+                "value": "Evaluated at quadrature points"
+              },
+              {
+                "aspect": "Stress output",
+                "value": "L2 projection onto DG space of degree p-1"
+              }
+            ],
+            "implementation_type": "third-party add-on",
+            "dependencies": [
+              "fenics-dolfinx 0.9.0",
+              "python 3.12",
+              "mpich",
+              "petsc4py",
+              "pint",
+              "python-gmsh",
+              "sympy",
+              "snakemake",
+              "semantic-benchmark"
+            ],
+            "input_mapping": "linear_elastic_plate_with_hole_mapping.json",
+            "authors": [
+              {
+                "name": "Divyansh Tyagi",
+                "orcid": "https://orcid.org/0009-0005-2483-3589"
+              },
+              {
+                "name": "Sjard Rosenbusch",
+                "orcid": "https://orcid.org/0009-0006-4444-2494"
+              }
+            ],
+            "license": "MIT",
+            "_sources": {
+              "software_name": "config",
+              "software_version": "config",
+              "software_url": "config",
+              "software_repository": "human",
+              "language": "llm",
+              "container": "config",
+              "environment": "llm",
+              "workflow": "description",
+              "discretization": "llm",
+              "element_family": "llm",
+              "cell_type": "llm",
+              "configurations_run": "llm",
+              "solver": "llm",
+              "nonlinear_solver": "llm",
+              "linear_solver": "llm",
+              "stopping_rule": "llm",
+              "settings": "llm",
+              "implementation_type": "human",
+              "dependencies": "dataset",
+              "input_mapping": "description",
+              "authors": "config",
+              "license": "description"
+            },
+            "_ai": {
+              "software_repository": {
+                "confidence": 0.85,
+                "explanation": "Official DOLFINx repository."
+              },
+              "language": {
+                "confidence": 0.97,
+                "explanation": "Scripts use the DOLFINx Python interface."
+              },
+              "environment": {
+                "confidence": 0.85,
+                "explanation": "From environment_simulation.yml and run_benchmark.py version pinning."
+              },
+              "discretization": {
+                "confidence": 0.95,
+                "explanation": "Weak form of elasticity solved in DOLFINx."
+              },
+              "element_family": {
+                "confidence": 0.95,
+                "explanation": "functionspace with CG and given degree."
+              },
+              "cell_type": {
+                "confidence": 0.85,
+                "explanation": "run_benchmark.py only runs triangle configurations."
+              },
+              "configurations_run": {
+                "confidence": 0.95,
+                "explanation": "run_benchmark.py filters on cell_type == triangle."
+              },
+              "solver": {
+                "confidence": 0.95,
+                "explanation": "PETSc options preonly + lu + mumps."
+              },
+              "nonlinear_solver": {
+                "confidence": 0.95,
+                "explanation": "LinearProblem is used."
+              },
+              "linear_solver": {
+                "confidence": 0.95,
+                "explanation": "From petsc_options."
+              },
+              "stopping_rule": {
+                "confidence": 0.9,
+                "explanation": "LU factorisation is used."
+              },
+              "settings": {
+                "confidence": 0.85,
+                "explanation": "From run_simulation.py."
+              },
+              "implementation_type": {
+                "confidence": 0.6,
+                "explanation": "Written by benchmark authors, not the FEniCS developers (assumed)."
+              },
+              "dependencies": {
+                "confidence": 0.85,
+                "explanation": "From the environment files."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

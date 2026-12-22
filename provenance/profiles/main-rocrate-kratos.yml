@@ -10,3 +10,6 @@ software-version: "10.3.0"
 software-url: "https://zbmath.org/software/7804"
 crate-name: "linear-elastic-plate-with-hole provenance (KRATOS)"
 crate-description: "Provenance run of the benchmark for linear-elastic plate with a hole using KRATOS"
+metadata-files:
+  - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_metadata.jsonld
+  - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_geometry.svg
