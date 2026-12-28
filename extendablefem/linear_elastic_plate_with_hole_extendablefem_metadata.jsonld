@@ -1,0 +1,315 @@
+{
+  "@context": {
+    "local": "https://github.com/Simulation-Benchmarks/rotating-cylinders/",
+    "@vocab": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "mathmod": "https://mardi4nfdi.github.io/MathModDB/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "wd": "http://www.wikidata.org/entity/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "sio": "http://semanticscience.org/resource/",
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "Field": {
+      "@id": "cr:Field"
+    },
+    "file object": {
+      "@id": "cr:FileObject"
+    },
+    "method": {
+      "@id": "m4i:Method"
+    },
+    "numerical variable": {
+      "@id": "m4i:NumericalVariable"
+    },
+    "numerical parameter": {
+      "@id": "m4i:NumericalParameter"
+    },
+    "text parameter": {
+      "@id": "m4i:TextParameter"
+    },
+    "processing step": {
+      "@id": "m4i:ProcessingStep"
+    },
+    "tool": {
+      "@id": "m4i:Tool"
+    },
+    "has numerical value": {
+      "@id": "m4i:hasNumericalValue"
+    },
+    "has string value": {
+      "@id": "m4i:hasStringValue"
+    },
+    "has unit": {
+      "@id": "m4i:hasUnit"
+    },
+    "has quantity kind": {
+      "@id": "m4i:hasKindOfQuantity"
+    },
+    "has part": {
+      "@id": "obo:BFO_0000051"
+    },
+    "has input": {
+      "@id": "obo:RO_0002233"
+    },
+    "has output": {
+      "@id": "obo:RO_0002234"
+    },
+    "has employed tool": {
+      "@id": "m4i:hasEmployedTool"
+    },
+    "has configuration": {
+      "@id": "m4i:usesConfiguration"
+    },
+    "has parameter set": {
+      "@id": "m4i:hasParameterSet"
+    },
+    "evaluates": {
+      "@id": "m4i:evaluates"
+    },
+    "investigates": {
+      "@id": "m4i:investigates"
+    },
+    "uses": {
+      "@id": "wd:P2283"
+    },
+    "describedAsDocumentedBy": {
+      "@id": "mathmod:P104"
+    },
+    "extract": {
+      "@id": "cr:extract"
+    },
+    "jsonPath": {
+      "@id": "cr:jsonPath"
+    },
+    "source": {
+      "@id": "cr:source"
+    },
+    "represents": {
+      "@id": "sio:SIO_000210"
+    },
+    "identifier": {
+      "@id": "m4i:identifier"
+    },
+    "dataType": {
+      "@id": "m4i:dataType"
+    },
+    "name": {
+      "@id": "schema:name"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished"
+    },
+    "license": {
+      "@id": "schema:license"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart"
+    },
+    "about": {
+      "@id": "schema:about"
+    },
+    "conformsTo": {
+      "@id": "dcterms:conformsTo"
+    },
+    "author": {
+      "@id": "schema:author"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "codeRepository": {
+      "@id": "schema:codeRepository"
+    },
+    "softwareRequirements": {
+      "@id": "schema:softwareRequirements"
+    },
+    "platformMetadata": {
+      "@id": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml#platformMetadata",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "schema:Dataset",
+      "name": "linear-elastic plate with hole -- ExtendableFEM.jl",
+      "schema:isPartOf": {
+        "@id": "benchmark/1.1.0/full-configurations.json"
+      },
+      "platformMetadata": {
+        "schemaVersion": "0.1.0",
+        "schema": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml",
+        "isBasedOn": {
+          "benchmark": "linear_elastic_plate_with_hole_benchmark.jsonld",
+          "sourceHash": "sha256:0dcc25c28de4a11d40f7d99a1cd220d1d961d6362b816474f3d42e1d51094ca6"
+        },
+        "scope": "implementation",
+        "implementations": {
+          "extendablefem": {
+            "software_name": "ExtendableFEM.jl",
+            "software_version": "1.12.0",
+            "software_url": "https://zbmath.org/software/53664",
+            "software_repository": "https://github.com/WIAS-PDELib/ExtendableFEM.jl",
+            "language": "Julia",
+            "container": "julia:1.12.2-bookworm",
+            "environment": "Snakemake workflow with an Apptainer/Singularity container from the julia:1.12.2-bookworm image, with ExtendableFEM.jl 1.12.0 installed via Pkg; the mesh is made in a conda environment using Gmsh.",
+            "workflow": "Snakemake · extendablefem/Snakefile",
+            "discretization": "Finite element method (continuous Galerkin, displacement formulation) on unstructured Gmsh meshes",
+            "element_family": "Vector-valued continuous Lagrange elements H1Pk (degree 1 or 2 depending on the configuration)",
+            "cell_type": "Triangles (simplex grid read from a Gmsh mesh)",
+            "configurations_run": "Only triangle cells with degree-1 elements, at all six element sizes (configurations all--13, 15, 17, 19, 21, 23).",
+            "solver": "Linear problem, no nonlinear iteration; the sparse system is solved with the default direct solver of ExtendableFEM/LinearSolve.",
+            "nonlinear_solver": "None (linear elasticity)",
+            "linear_solver": "Default direct sparse solver via LinearSolve.jl (no preconditioner)",
+            "stopping_rule": "Not applicable: a direct solve with no iteration",
+            "settings": [
+              {
+                "aspect": "Material model",
+                "value": "Plane stress linear elasticity, E = 210 GPa, nu = 0.3"
+              },
+              {
+                "aspect": "Boundary conditions",
+                "value": "Symmetry on left (u_x=0) and bottom (u_y=0); Kirsch tractions on right and top; hole traction-free"
+              },
+              {
+                "aspect": "Element degree",
+                "value": "H1Pk with isoparametric_element_degree 1 or 2"
+              },
+              {
+                "aspect": "Error quadrature order",
+                "value": "8 for the L2 displacement error"
+              },
+              {
+                "aspect": "Von Mises quadrature order",
+                "value": "3, cell-wise values"
+              },
+              {
+                "aspect": "Mesh generation",
+                "value": "Gmsh via a Python script, read with simplexgrid_from_gmsh"
+              }
+            ],
+            "implementation_type": "developer add-on",
+            "dependencies": [
+              "ExtendableFEM.jl 1.12.0",
+              "ExtendableGrids.jl",
+              "Gmsh.jl",
+              "GridVisualize.jl",
+              "LinearSolve.jl ~3.50",
+              "JSON.jl",
+              "StructUtils.jl",
+              "StaticArrays.jl",
+              "Unitful.jl",
+              "Fire.jl",
+              "ZipArchives.jl",
+              "Julia 1.12.2",
+              "Snakemake",
+              "semantic-benchmark ~0.5.4"
+            ],
+            "input_mapping": "linear_elastic_plate_with_hole_mapping.json",
+            "authors": [
+              {
+                "name": "Jan Philipp Thiele",
+                "orcid": "https://orcid.org/0000-0002-8901-6660"
+              }
+            ],
+            "license": "MIT",
+            "_sources": {
+              "software_name": "config",
+              "software_version": "config",
+              "software_url": "config",
+              "software_repository": "human",
+              "language": "llm",
+              "container": "config",
+              "environment": "llm",
+              "workflow": "description",
+              "discretization": "llm",
+              "element_family": "llm",
+              "cell_type": "llm",
+              "configurations_run": "llm",
+              "solver": "llm",
+              "nonlinear_solver": "llm",
+              "linear_solver": "llm",
+              "stopping_rule": "llm",
+              "settings": "llm",
+              "implementation_type": "human",
+              "dependencies": "dataset",
+              "input_mapping": "description",
+              "authors": "config",
+              "license": "description"
+            },
+            "_ai": {
+              "software_repository": {
+                "confidence": 0.8,
+                "explanation": "ExtendableFEM.jl is hosted in the WIAS-PDELib GitHub organisation."
+              },
+              "language": {
+                "confidence": 0.98,
+                "explanation": "The run script is Julia (run_extendablefem_simulation.jl) with a Python mesh script."
+              },
+              "environment": {
+                "confidence": 0.85,
+                "explanation": "Taken from the Snakefile, Project.toml and environment_benchmark.yml."
+              },
+              "discretization": {
+                "confidence": 0.9,
+                "explanation": "The code assembles a linear elasticity weak form with H1Pk spaces."
+              },
+              "element_family": {
+                "confidence": 0.9,
+                "explanation": "FEType = H1Pk{2,2,element_order}."
+              },
+              "cell_type": {
+                "confidence": 0.8,
+                "explanation": "The grid is read via simplexgrid_from_gmsh and run_benchmark.py only runs triangle configurations."
+              },
+              "configurations_run": {
+                "confidence": 0.9,
+                "explanation": "run_benchmark.py skips every configuration except degree 1 with triangles."
+              },
+              "solver": {
+                "confidence": 0.55,
+                "explanation": "The script calls solve(PD, FES) with defaults; LinearSolve is a dependency."
+              },
+              "nonlinear_solver": {
+                "confidence": 0.85,
+                "explanation": "The problem is linear, so a single linear solve is performed."
+              },
+              "linear_solver": {
+                "confidence": 0.5,
+                "explanation": "No solver options are given in the script, so the defaults apply."
+              },
+              "stopping_rule": {
+                "confidence": 0.6,
+                "explanation": "No iteration tolerance is set in the script."
+              },
+              "settings": {
+                "confidence": 0.8,
+                "explanation": "Read from the Julia run script and parameter files."
+              },
+              "implementation_type": {
+                "confidence": 0.6,
+                "explanation": "The benchmark script is outside the ExtendableFEM core and is written by a developer of the software."
+              },
+              "dependencies": {
+                "confidence": 0.9,
+                "explanation": "Listed in Project.toml, the Snakefile and environment_benchmark.yml."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

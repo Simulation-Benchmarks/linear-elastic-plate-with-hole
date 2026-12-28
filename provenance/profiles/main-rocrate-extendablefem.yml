@@ -10,3 +10,7 @@ software-version: "1.12.0"
 software-url: "https://zbmath.org/software/53664"
 crate-name: "linear-elastic-plate-with-hole provenance (ExtendableFEM.jl)"
 crate-description: "Provenance run of the benchmark for linear-elastic plate with a hole using ExtendableFEM.jl"
+metadata-files:
+  - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_metadata.jsonld
+  - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_geometry.svg
+  - ../../extendablefem/linear_elastic_plate_with_hole_extendablefem_metadata.jsonld

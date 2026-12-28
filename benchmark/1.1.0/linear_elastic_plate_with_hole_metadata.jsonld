@@ -1,0 +1,936 @@
+{
+  "@context": {
+    "local": "https://github.com/Simulation-Benchmarks/rotating-cylinders/",
+    "@vocab": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "mathmod": "https://mardi4nfdi.github.io/MathModDB/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "wd": "http://www.wikidata.org/entity/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "sio": "http://semanticscience.org/resource/",
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "Field": {
+      "@id": "cr:Field"
+    },
+    "file object": {
+      "@id": "cr:FileObject"
+    },
+    "method": {
+      "@id": "m4i:Method"
+    },
+    "numerical variable": {
+      "@id": "m4i:NumericalVariable"
+    },
+    "numerical parameter": {
+      "@id": "m4i:NumericalParameter"
+    },
+    "text parameter": {
+      "@id": "m4i:TextParameter"
+    },
+    "processing step": {
+      "@id": "m4i:ProcessingStep"
+    },
+    "tool": {
+      "@id": "m4i:Tool"
+    },
+    "has numerical value": {
+      "@id": "m4i:hasNumericalValue"
+    },
+    "has string value": {
+      "@id": "m4i:hasStringValue"
+    },
+    "has unit": {
+      "@id": "m4i:hasUnit"
+    },
+    "has quantity kind": {
+      "@id": "m4i:hasKindOfQuantity"
+    },
+    "has part": {
+      "@id": "obo:BFO_0000051"
+    },
+    "has input": {
+      "@id": "obo:RO_0002233"
+    },
+    "has output": {
+      "@id": "obo:RO_0002234"
+    },
+    "has employed tool": {
+      "@id": "m4i:hasEmployedTool"
+    },
+    "has configuration": {
+      "@id": "m4i:usesConfiguration"
+    },
+    "has parameter set": {
+      "@id": "m4i:hasParameterSet"
+    },
+    "evaluates": {
+      "@id": "m4i:evaluates"
+    },
+    "investigates": {
+      "@id": "m4i:investigates"
+    },
+    "uses": {
+      "@id": "wd:P2283"
+    },
+    "describedAsDocumentedBy": {
+      "@id": "mathmod:P104"
+    },
+    "extract": {
+      "@id": "cr:extract"
+    },
+    "jsonPath": {
+      "@id": "cr:jsonPath"
+    },
+    "source": {
+      "@id": "cr:source"
+    },
+    "represents": {
+      "@id": "sio:SIO_000210"
+    },
+    "identifier": {
+      "@id": "m4i:identifier"
+    },
+    "dataType": {
+      "@id": "m4i:dataType"
+    },
+    "name": {
+      "@id": "schema:name"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished"
+    },
+    "license": {
+      "@id": "schema:license"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart"
+    },
+    "about": {
+      "@id": "schema:about"
+    },
+    "conformsTo": {
+      "@id": "dcterms:conformsTo"
+    },
+    "author": {
+      "@id": "schema:author"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "codeRepository": {
+      "@id": "schema:codeRepository"
+    },
+    "softwareRequirements": {
+      "@id": "schema:softwareRequirements"
+    },
+    "platformMetadata": {
+      "@id": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml#platformMetadata",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "schema:Dataset",
+      "name": "linear-elastic plate with hole",
+      "description": "Infinite Plate with Hole Benchmark\n\nAn infinite plate with a circular hole of radius $a$ is subjected to uniform tensile load $p$ at infinity. The analytical stress field (Kirsch, 1898) is used to set Dirichlet and Neumann boundary conditions on a finite quarter-domain, making the full analytical solution available for error evaluation. See [documentation](docs/benchmark-documentation.md) for the full mathematical formulation.",
+      "publisher": {
+        "@id": "local:publisher_SimulationmBenchmarks"
+      },
+      "author": [
+        {
+          "@id": "https://orcid.org/0000-0002-7121-6816"
+        },
+        {
+          "@id": "https://orcid.org/0000-0001-8188-620X"
+        },
+        {
+          "@id": "https://orcid.org/0000-0003-0035-0951"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-8901-6660"
+        },
+        {
+          "@id": "https://orcid.org/0009-0008-6162-8404"
+        },
+        {
+          "@id": "https://orcid.org/0009-0005-2483-3589"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-8524-0569"
+        },
+        {
+          "@id": "https://orcid.org/0009-0006-4444-2494"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-5990-0076"
+        }
+      ],
+      "schema:isPartOf": {
+        "@id": "full-configurations.json"
+      },
+      "platformMetadata": {
+        "schemaVersion": "0.1.0",
+        "schema": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml",
+        "isBasedOn": {
+          "benchmark": "full-configurations.json",
+          "sourceHash": "sha256:41100e9975b571999bb8d884a6cd4946e66911718772da279262ddee1ce073e4"
+        },
+        "benchmark": {
+          "title": "linear-elastic plate with hole",
+          "version": "1.1.0",
+          "summary": "Infinite Plate with Hole Benchmark",
+          "source_description": "Infinite Plate with Hole Benchmark\n\nAn infinite plate with a circular hole of radius $a$ is subjected to uniform tensile load $p$ at infinity. The analytical stress field (Kirsch, 1898) is used to set Dirichlet and Neumann boundary conditions on a finite quarter-domain, making the full analytical solution available for error evaluation. See [documentation](docs/benchmark-documentation.md) for the full mathematical formulation.",
+          "alternative_names": [
+            "Kirsch problem",
+            "Plate with a circular hole under tension",
+            "Infinite plate with circular hole",
+            "Stress concentration around a circular hole"
+          ],
+          "vv_type": "verification",
+          "research_field": "Solid mechanics",
+          "governing_equations": "Linear elasticity",
+          "regime": [
+            "Linear elastic",
+            "Static",
+            "Plane stress",
+            "Small strain"
+          ],
+          "dimension": "2D",
+          "study_type": [
+            "Mesh convergence",
+            "Element comparison"
+          ],
+          "tag_meanings": [
+            {
+              "tag": "Verification",
+              "meaning": "Numerical results are checked against an exact analytical solution.",
+              "term": "verification",
+              "vocabulary": "CSO",
+              "link": "https://terminology.tib.eu/ts/ontologies/cso/terms?iri=https%3A%2F%2Fcso.kmi.open.ac.uk%2Ftopics%2Fverification",
+              "iri": "https://cso.kmi.open.ac.uk/topics/verification"
+            },
+            {
+              "tag": "Solid mechanics",
+              "meaning": "The field that studies deformation and stress in solid bodies.",
+              "term": "Fluid Mechanics",
+              "vocabulary": "dfgfo",
+              "link": "https://terminology.tib.eu/ts/ontologies/dfgfo2024/terms?iri=https%3A%2F%2Fw3id.org%2Fdfgfo%2F2024%2F422-03",
+              "iri": "https://w3id.org/dfgfo/2024/422-03"
+            },
+            {
+              "tag": "Linear elasticity",
+              "meaning": "Governing equations relating small strains and stresses linearly through Hooke's law with equilibrium.",
+              "term": "",
+              "vocabulary": "",
+              "link": "",
+              "iri": ""
+            },
+            {
+              "tag": "Linear elastic",
+              "meaning": "The material returns to its original shape and stress is proportional to strain.",
+              "term": "Linear acoustics",
+              "vocabulary": "physh",
+              "link": "https://terminology.tib.eu/ts/ontologies/physh/terms?iri=https%3A%2F%2Fdoi.org%2F10.29172%2F294d6167-d6db-4d49-87f4-59493bfb4620",
+              "iri": "https://doi.org/10.29172/294d6167-d6db-4d49-87f4-59493bfb4620"
+            },
+            {
+              "tag": "Static",
+              "meaning": "Loads are applied without time dependence or inertia.",
+              "term": "static",
+              "vocabulary": "SWEET",
+              "link": "https://terminology.tib.eu/ts/ontologies/sweet/terms?iri=http%3A%2F%2Fsweetontology.net%2FstateSystem%2FStatic",
+              "iri": "http://sweetontology.net/stateSystem/Static"
+            },
+            {
+              "tag": "Plane stress",
+              "meaning": "Out-of-plane stress components are assumed zero, as in a thin plate.",
+              "term": "plant stress",
+              "vocabulary": "SWEET",
+              "link": "https://terminology.tib.eu/ts/ontologies/sweet/terms?iri=http%3A%2F%2Fsweetontology.net%2FphenBiol%2FPlantStress",
+              "iri": "http://sweetontology.net/phenBiol/PlantStress"
+            },
+            {
+              "tag": "Small strain",
+              "meaning": "Deformations are small so geometric nonlinearity is neglected.",
+              "term": "",
+              "vocabulary": "",
+              "link": "",
+              "iri": ""
+            },
+            {
+              "tag": "Mesh convergence",
+              "meaning": "Study of how errors decrease as the mesh is refined.",
+              "term": "",
+              "vocabulary": "",
+              "link": "",
+              "iri": ""
+            },
+            {
+              "tag": "Element comparison",
+              "meaning": "Comparison of results for different element degrees and cell types.",
+              "term": "",
+              "vocabulary": "",
+              "link": "",
+              "iri": ""
+            },
+            {
+              "tag": "Finite element method",
+              "meaning": "Numerical method that discretises the weak form of PDEs on a mesh of elements.",
+              "term": "Finite-element method",
+              "vocabulary": "physh",
+              "link": "https://terminology.tib.eu/ts/ontologies/physh/terms?iri=https%3A%2F%2Fdoi.org%2F10.29172%2Ff0877d7c-bf46-4559-8629-e4eb678c2679",
+              "iri": "https://doi.org/10.29172/f0877d7c-bf46-4559-8629-e4eb678c2679"
+            },
+            {
+              "tag": "plate with hole",
+              "meaning": "simulating the strength of a plate with a cylindrical hole",
+              "term": "plate with a hole",
+              "vocabulary": "mathmoddb",
+              "link": "https://terminology.tib.eu/ts/ontologies/mathmoddb/terms?iri=https%3A%2F%2Fportal.mardi4nfdi.de%2Fentity%2FQ6775295",
+              "iri": "https://portal.mardi4nfdi.de/entity/Q6775295"
+            },
+            {
+              "tag": "model validation",
+              "meaning": "",
+              "term": "model validation",
+              "vocabulary": "CSO",
+              "link": "https://terminology.tib.eu/ts/ontologies/cso/terms?iri=https%3A%2F%2Fcso.kmi.open.ac.uk%2Ftopics%2Fmodel_validation",
+              "iri": "https://cso.kmi.open.ac.uk/topics/model_validation"
+            }
+          ],
+          "keywords": [
+            "benchmark",
+            "finite element method",
+            "linear elasticity",
+            "plate with hole",
+            "NFDI4ING",
+            "model validation",
+            "FAIR4RS",
+            "REUSE"
+          ],
+          "research_problem": {
+            "label": "Plate with a hole",
+            "id": "https://portal.mardi4nfdi.de/entity/Q6775295"
+          },
+          "mathematical_model": {
+            "label": "plate with a hole: linear elasticity model",
+            "id": "https://portal.mardi4nfdi.de/entity/Q6775296"
+          },
+          "reference_solution": "Analytical Kirsch solution for an infinite plate with a circular hole",
+          "reference_equations": "\\sigma_{xx}=p\\left[1-\\frac{a^2}{r^2}\\left(\\frac32\\cos2\\theta+\\cos4\\theta\\right)+\\frac{3a^4}{2r^4}\\cos4\\theta\\right],\\quad \\sigma_{yy}=p\\left[-\\frac{a^2}{r^2}\\left(\\frac12\\cos2\\theta-\\cos4\\theta\\right)-\\frac{3a^4}{2r^4}\\cos4\\theta\\right],\\quad \\sigma_{xy}=p\\left[-\\frac{a^2}{r^2}\\left(\\frac12\\sin2\\theta+\\sin4\\theta\\right)+\\frac{3a^4}{2r^4}\\sin4\\theta\\right]",
+          "domain": "Quarter of a plate: square [0,1] m x [0,1] m with a quarter-circular hole of radius 0.33 m centred at the origin.",
+          "publication": {
+            "label": "Publication"
+          },
+          "wikipedia_article": "‹Wikipedia article›",
+          "geometry_figure": "linear_elastic_plate_with_hole_geometry.svg",
+          "geometry_image_source": "repository",
+          "geometry_drawing": "‹Geometry drawing (description)›",
+          "geometry_image_credit": "docs/plate-with-hole.svg in the benchmark repository (Simulation-Benchmarks/linear-elastic-plate-with-hole)",
+          "geometry_image": "https://raw.githubusercontent.com/Simulation-Benchmarks/linear-elastic-plate-with-hole/HEAD/docs/plate-with-hole.svg",
+          "geometry_image_page": "https://github.com/Simulation-Benchmarks/linear-elastic-plate-with-hole/blob/HEAD/docs/plate-with-hole.svg",
+          "geometry_image_author": "‹Geometry picture: author›",
+          "geometry_image_license": "CC-BY-4.0",
+          "geometry_image_license_url": "‹Geometry picture: license link›",
+          "geometry_caption": "Computational domain: 2D quarter plate with a circular hole at the lower-left corner.",
+          "domain_quantities": [
+            {
+              "name": "Plate side length",
+              "value": "1.0",
+              "unit": "m"
+            },
+            {
+              "name": "Hole radius",
+              "value": "0.33",
+              "unit": "m"
+            },
+            {
+              "name": "Radius to side ratio",
+              "value": "0.33",
+              "unit": "-"
+            }
+          ],
+          "boundary_conditions": [
+            {
+              "boundary": "Left (x = 0)",
+              "condition": "Dirichlet (symmetry)",
+              "value": "u_x = 0"
+            },
+            {
+              "boundary": "Bottom (y = 0)",
+              "condition": "Dirichlet (symmetry)",
+              "value": "u_y = 0"
+            },
+            {
+              "boundary": "Right (x = L)",
+              "condition": "Neumann",
+              "value": "traction t = sigma_analytical(x) n from the Kirsch stress"
+            },
+            {
+              "boundary": "Top (y = L)",
+              "condition": "Neumann",
+              "value": "traction t = sigma_analytical(x) n from the Kirsch stress"
+            },
+            {
+              "boundary": "Hole surface",
+              "condition": "Neumann (traction free)",
+              "value": "t = 0"
+            }
+          ],
+          "model_parameters": [
+            {
+              "name": "radius",
+              "unit": "unit:M",
+              "description": "",
+              "value": 0.33
+            },
+            {
+              "name": "length",
+              "unit": "unit:M",
+              "description": "",
+              "value": 1.0
+            },
+            {
+              "name": "load",
+              "unit": "unit:PA",
+              "description": "",
+              "value": 100000000.0
+            },
+            {
+              "name": "youngs_modulus",
+              "unit": "unit:PA",
+              "description": "",
+              "value": 210000000000.0
+            },
+            {
+              "name": "poissons_ratio",
+              "unit": "unit:UNITLESS",
+              "description": "",
+              "value": 0.3
+            }
+          ],
+          "derived_quantities": [
+            {
+              "name": "Maximum stress concentration factor",
+              "value": "3"
+            },
+            {
+              "name": "Maximum analytical stress at hole (3p)",
+              "value": "3e8 Pa"
+            },
+            {
+              "name": "Hole radius to side ratio a/L",
+              "value": "0.33"
+            }
+          ],
+          "numerical_parameters": [
+            {
+              "name": "element_size",
+              "unit": "unit:M",
+              "description": "",
+              "values": [
+                0.003125,
+                0.00625,
+                0.0125,
+                0.025,
+                0.05,
+                0.1
+              ]
+            },
+            {
+              "name": "isoparametric_element_degree",
+              "unit": "unit:UNITLESS",
+              "description": "",
+              "values": [
+                1,
+                2
+              ]
+            },
+            {
+              "name": "cell_type",
+              "unit": "unit:UNITLESS",
+              "description": "",
+              "values": [
+                "quadrilateral",
+                "triangle"
+              ]
+            }
+          ],
+          "configurations": [
+            {
+              "id": "all--1",
+              "label": "element_size 0.003125, isoparametric_element_degree 1, cell_type quadrilateral"
+            },
+            {
+              "id": "all--2",
+              "label": "element_size 0.003125, isoparametric_element_degree 2, cell_type quadrilateral"
+            },
+            {
+              "id": "all--3",
+              "label": "element_size 0.00625, isoparametric_element_degree 1, cell_type quadrilateral"
+            },
+            {
+              "id": "all--4",
+              "label": "element_size 0.00625, isoparametric_element_degree 2, cell_type quadrilateral"
+            },
+            {
+              "id": "all--5",
+              "label": "element_size 0.0125, isoparametric_element_degree 1, cell_type quadrilateral"
+            },
+            {
+              "id": "all--6",
+              "label": "element_size 0.0125, isoparametric_element_degree 2, cell_type quadrilateral"
+            },
+            {
+              "id": "all--7",
+              "label": "element_size 0.025, isoparametric_element_degree 1, cell_type quadrilateral"
+            },
+            {
+              "id": "all--8",
+              "label": "element_size 0.025, isoparametric_element_degree 2, cell_type quadrilateral"
+            },
+            {
+              "id": "all--9",
+              "label": "element_size 0.05, isoparametric_element_degree 1, cell_type quadrilateral"
+            },
+            {
+              "id": "all--10",
+              "label": "element_size 0.05, isoparametric_element_degree 2, cell_type quadrilateral"
+            },
+            {
+              "id": "all--11",
+              "label": "element_size 0.1, isoparametric_element_degree 1, cell_type quadrilateral"
+            },
+            {
+              "id": "all--12",
+              "label": "element_size 0.1, isoparametric_element_degree 2, cell_type quadrilateral"
+            },
+            {
+              "id": "all--13",
+              "label": "element_size 0.003125, isoparametric_element_degree 1, cell_type triangle"
+            },
+            {
+              "id": "all--14",
+              "label": "element_size 0.003125, isoparametric_element_degree 2, cell_type triangle"
+            },
+            {
+              "id": "all--15",
+              "label": "element_size 0.00625, isoparametric_element_degree 1, cell_type triangle"
+            },
+            {
+              "id": "all--16",
+              "label": "element_size 0.00625, isoparametric_element_degree 2, cell_type triangle"
+            },
+            {
+              "id": "all--17",
+              "label": "element_size 0.0125, isoparametric_element_degree 1, cell_type triangle"
+            },
+            {
+              "id": "all--18",
+              "label": "element_size 0.0125, isoparametric_element_degree 2, cell_type triangle"
+            },
+            {
+              "id": "all--19",
+              "label": "element_size 0.025, isoparametric_element_degree 1, cell_type triangle"
+            },
+            {
+              "id": "all--20",
+              "label": "element_size 0.025, isoparametric_element_degree 2, cell_type triangle"
+            },
+            {
+              "id": "all--21",
+              "label": "element_size 0.05, isoparametric_element_degree 1, cell_type triangle"
+            },
+            {
+              "id": "all--22",
+              "label": "element_size 0.05, isoparametric_element_degree 2, cell_type triangle"
+            },
+            {
+              "id": "all--23",
+              "label": "element_size 0.1, isoparametric_element_degree 1, cell_type triangle"
+            },
+            {
+              "id": "all--24",
+              "label": "element_size 0.1, isoparametric_element_degree 2, cell_type triangle"
+            }
+          ],
+          "configuration_notes": "Configurations combine six element sizes (0.1 m down to 0.003125 m, halved each level), element degree 1 or 2, and quadrilateral or triangular cells.",
+          "metrics": [
+            {
+              "name": "number_of_dofs",
+              "unit": "unit:UNITLESS",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Count",
+              "description": "Taken from the reference benchmark.",
+              "formula": "N_{dof} = n_{nodes}\\cdot 2",
+              "ideal_value": "not applicable (mesh dependent)"
+            },
+            {
+              "name": "max_von_mises_stress",
+              "unit": "unit:PA",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Stress",
+              "description": "Taken from the reference benchmark.",
+              "formula": "\\max_{x_q}\\sigma_{vM}(x_q)",
+              "ideal_value": "3.0e8 Pa (3p at the hole)"
+            },
+            {
+              "name": "l2_error_displacement",
+              "unit": "unit:M",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Displacement",
+              "description": "Taken from the reference benchmark.",
+              "formula": "\\lVert u_h - u \\rVert_{L^2(\\Omega)}=\\left(\\int_\\Omega |u_h-u|^2\\,dx\\right)^{1/2}",
+              "ideal_value": "0"
+            },
+            {
+              "name": "max_displacement_error",
+              "unit": "unit:M",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Displacement",
+              "description": "Taken from the reference benchmark.",
+              "formula": "\\max_{i}\\lVert u_h(x_i)-u(x_i)\\rVert_2",
+              "ideal_value": "0"
+            },
+            {
+              "name": "reaction_force_left_boundary_x",
+              "unit": "unit:N",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Force",
+              "description": "Taken from the reference benchmark.",
+              "formula": "\\int_{\\Gamma_{left}} (\\sigma(u_h) n)_x\\,ds",
+              "ideal_value": "-9.396e7 N (per unit thickness, -p(L - a^2/(2L) - a^4/(2L^3)))"
+            },
+            {
+              "name": "reaction_force_left_boundary_y",
+              "unit": "unit:N",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Force",
+              "description": "Taken from the reference benchmark.",
+              "formula": "\\int_{\\Gamma_{left}} (\\sigma(u_h) n)_y\\,ds",
+              "ideal_value": "0"
+            },
+            {
+              "name": "displacement_top_right_corner",
+              "unit": "unit:M",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Displacement",
+              "description": "Taken from the reference benchmark.",
+              "formula": "u_h(1,1)=(u_x,u_y)",
+              "ideal_value": "Analytical Kirsch displacement at (1 m, 1 m)"
+            }
+          ],
+          "error_notes": "The L2 error is the absolute L2 norm of the difference between the FE displacement and the analytical displacement interpolated into the same space; the max error is the largest nodal displacement error magnitude.",
+          "plot_defaults": {
+            "x_options": [
+              "element_size",
+              "isoparametric_element_degree"
+            ],
+            "y_options": [
+              "number_of_dofs",
+              "max_von_mises_stress",
+              "l2_error_displacement",
+              "max_displacement_error",
+              "reaction_force_left_boundary_x",
+              "reaction_force_left_boundary_y",
+              "displacement_top_right_corner"
+            ],
+            "x_scale": "log",
+            "y_scale": "log"
+          },
+          "repository": "https://github.com/Simulation-Benchmarks/linear-elastic-plate-with-hole",
+          "doi": "‹DOI›",
+          "_sources": {
+            "title": "config",
+            "version": "description",
+            "summary": "config",
+            "source_description": "description",
+            "alternative_names": "llm",
+            "vv_type": "llm",
+            "research_field": "llm",
+            "governing_equations": "llm",
+            "regime": "llm",
+            "dimension": "llm",
+            "study_type": "llm",
+            "tag_meanings": "llm",
+            "keywords": "config",
+            "research_problem": "description",
+            "mathematical_model": "description",
+            "reference_solution": "llm",
+            "reference_equations": "human",
+            "domain": "human",
+            "publication": "description",
+            "wikipedia_article": "lookup",
+            "geometry_figure": "human",
+            "geometry_image_source": "lookup",
+            "geometry_drawing": "llm",
+            "geometry_image_credit": "lookup",
+            "geometry_image": "lookup",
+            "geometry_image_page": "lookup",
+            "geometry_image_author": "lookup",
+            "geometry_image_license": "lookup",
+            "geometry_image_license_url": "lookup",
+            "geometry_caption": "human",
+            "domain_quantities": "llm",
+            "boundary_conditions": "llm",
+            "model_parameters": "description",
+            "derived_quantities": "human",
+            "numerical_parameters": "description",
+            "configurations": "description",
+            "configuration_notes": "llm",
+            "metrics": "description",
+            "error_notes": "human",
+            "plot_defaults": "description",
+            "repository": "config",
+            "doi": "human"
+          },
+          "_ai": {
+            "alternative_names": {
+              "confidence": 0.7,
+              "explanation": "Common names for the Kirsch (1898) problem."
+            },
+            "vv_type": {
+              "confidence": 0.95,
+              "explanation": "Results are compared with the exact Kirsch analytical solution."
+            },
+            "research_field": {
+              "confidence": 0.9,
+              "explanation": "Linear elasticity of a plate."
+            },
+            "governing_equations": {
+              "confidence": 0.95,
+              "explanation": "Plane-stress linear elastic equilibrium solved by FE."
+            },
+            "regime": {
+              "confidence": 0.85,
+              "explanation": "The code solves a linear static plane-stress problem."
+            },
+            "dimension": {
+              "confidence": 0.97,
+              "explanation": "2D quarter-plate model (gdim=2)."
+            },
+            "study_type": {
+              "confidence": 0.8,
+              "explanation": "Element size, element degree and cell type are varied and errors are measured."
+            },
+            "tag_meanings": {
+              "confidence": 0.7,
+              "explanation": "One row per tag used above."
+            },
+            "reference_solution": {
+              "confidence": 0.95,
+              "explanation": "Stated in the description."
+            },
+            "reference_equations": {
+              "confidence": 0.75,
+              "explanation": "Standard Kirsch stress field for tension p in x."
+            },
+            "domain": {
+              "confidence": 0.9,
+              "explanation": "Length 1.0 m, radius 0.33 m, symmetry on left and bottom."
+            },
+            "geometry_caption": {
+              "confidence": 0.8,
+              "explanation": "Derived from the geometry in the code."
+            },
+            "domain_quantities": {
+              "confidence": 0.85,
+              "explanation": "From the model parameters."
+            },
+            "boundary_conditions": {
+              "confidence": 0.85,
+              "explanation": "From the run_simulation.py boundary conditions and tractions."
+            },
+            "derived_quantities": {
+              "confidence": 0.8,
+              "explanation": "Kirsch concentration factor 3 times load 100 MPa."
+            },
+            "configuration_notes": {
+              "confidence": 0.9,
+              "explanation": "From the numerical parameters."
+            },
+            "metrics": {
+              "confidence": 0.65,
+              "explanation": "Derived from run_simulation.py and the Kirsch solution."
+            },
+            "error_notes": {
+              "confidence": 0.85,
+              "explanation": "From run_simulation.py."
+            }
+          },
+          "_lookup": {
+            "geometry_figure": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "geometry_image": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "geometry_image_page": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "geometry_image_author": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "geometry_image_license": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "geometry_image_license_url": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "geometry_image_source": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "geometry_image_credit": {
+              "source": "benchmark repository",
+              "file": "docs/plate-with-hole.svg",
+              "score": 5.5
+            },
+            "tag_meanings": {
+              "source": "TIB Terminology Service",
+              "matched": "8 of 17 tags"
+            }
+          }
+        },
+        "runFields": [
+          "published",
+          "branch",
+          "computed_on",
+          "submitted_by",
+          "orcid",
+          "relation_to_software",
+          "computing_time_finest",
+          "remarks",
+          "remarks_author",
+          "remarks_date",
+          "provenance_record"
+        ],
+        "scope": "benchmark",
+        "implementationFiles": {
+          "fenics": "fenics/linear_elastic_plate_with_hole_fenics_metadata.jsonld",
+          "kratos": "kratos/linear_elastic_plate_with_hole_kratos_metadata.jsonld",
+          "extendablefem": "extendablefem/linear_elastic_plate_with_hole_extendablefem_metadata.jsonld",
+          "edelweissFE": "edelweissFE/linear_elastic_plate_with_hole_edelweissfe_metadata.jsonld"
+        }
+      }
+    },
+    {
+      "@id": "local:publisher_SimulationmBenchmarks",
+      "@type": "schema:Organization",
+      "name": "Simulation-Benchmarks",
+      "schema:url": "https://github.com/Simulation-Benchmarks",
+      "schema:disambiguatingDescription": "Automatically inferred from the repository's hosting domain (no SPDX copyright header was found in source) -- please verify."
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-7121-6816",
+      "@type": "schema:Person",
+      "name": "Vasiliy Seibert",
+      "schema:affiliation": {
+        "@id": "local:org_TU_Clausthal"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0001-8188-620X",
+      "@type": "schema:Person",
+      "name": "Bernd Flemisch",
+      "schema:affiliation": {
+        "@id": "local:org_University_of_Stuttgart"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0003-0035-0951",
+      "@type": "schema:Person",
+      "name": "Jörg F. Unger",
+      "schema:affiliation": {
+        "@id": "local:org_BAM"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-8901-6660",
+      "@type": "schema:Person",
+      "name": "Jan Philipp Thiele",
+      "schema:affiliation": {
+        "@id": "local:org_TU_Braunschweig"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0009-0008-6162-8404",
+      "@type": "schema:Person",
+      "name": "Mahdi Jafarkhani",
+      "schema:affiliation": {
+        "@id": "local:org_University_of_Stuttgart"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0009-0005-2483-3589",
+      "@type": "schema:Person",
+      "name": "Divyansh Tyagi",
+      "schema:affiliation": {
+        "@id": "local:org_BAM"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-8524-0569",
+      "@type": "schema:Person",
+      "name": "Dorothea Iglezakis",
+      "schema:affiliation": {
+        "@id": "local:org_University_of_Stuttgart"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0009-0006-4444-2494",
+      "@type": "schema:Person",
+      "name": "Sjard Rosenbusch",
+      "schema:affiliation": {
+        "@id": "local:publisher_SimulationmBenchmarks"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0002-5990-0076",
+      "@type": "schema:Person",
+      "name": "Sarbani Roy",
+      "schema:affiliation": {
+        "@id": "local:org_University_of_Stuttgart"
+      }
+    },
+    {
+      "@id": "local:org_TU_Clausthal",
+      "@type": "schema:Organization",
+      "name": "TU Clausthal"
+    },
+    {
+      "@id": "local:org_University_of_Stuttgart",
+      "@type": "schema:Organization",
+      "name": "University of Stuttgart"
+    },
+    {
+      "@id": "local:org_BAM",
+      "@type": "schema:Organization",
+      "name": "BAM"
+    },
+    {
+      "@id": "local:org_TU_Braunschweig",
+      "@type": "schema:Organization",
+      "name": "TU Braunschweig"
+    }
+  ]
+}

@@ -12,3 +12,7 @@ software-version: "0.9.0"
 software-url: "https://zbmath.org/software/4314"
 crate-name: "linear-elastic-plate-with-hole provenance (FEniCS)"
 crate-description: "Provenance run of the benchmark for linear-elastic plate with a hole using FEniCS"
+metadata-files:
+  - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_metadata.jsonld
+  - ../../benchmark/1.1.0/linear_elastic_plate_with_hole_geometry.svg
+  - ../../fenics/linear_elastic_plate_with_hole_fenics_metadata.jsonld
